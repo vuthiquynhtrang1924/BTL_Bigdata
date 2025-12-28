@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Motion-Guided Few-Shot Video Object Segmentation</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+
+    <header>
+      <div class="nav-container">
+        <div class="logo">OBJECT_SEGMENTATION<span class="blink">_</span></div>
+        <nav>
+          <ul>
+            <li><a href="#overview">Tổng quan</a></li>
+            <li><a href="#model">Mô hình</a></li>
+            <li><a href="#architecture">Kiến trúc</a></li>
+            <li><a href="#bigdata">Big Data</a></li>
+            <li><a href="#references">Tài liệu</a></li>
+            <li><a href="#implementation">Thực hiện</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero-wrapper">
+      <div class="main-layout">
+        <div class="text-content">
+          <h1>
+            Xử Lý Dữ Liệu Lớn<br /><span class="gradient-text">
+              Với Kỹ Thuật Phân Loại Đối Tượng</span
+            >
+          </h1>
+
+          <div class="cta-group">
+            <a href="#overview" class="btn-glow">Demo</a>
+            <a href="/BTL_Bigdata.pdf" class="btn-glow" download
+              >Download PDF</a
+            >
+          </div>
+        </div>
+
+        <div class="grid-content">
+          <a href="#overview" class="tech-card">
+            <h3>Tổng quan</h3>
+            <p>Giới thiệu về bài toán</p>
+          </a>
+          <a href="#model" class="tech-card">
+            <h3>Mô hình</h3>
+            <p>Mô hình luồng xử lý bài toán</p>
+          </a>
+          <a href="#architecture" class="tech-card">
+            <h3>Kiến Trúc</h3>
+            <p>Kiến trúc từng module</p>
+          </a>
+          <a href="#bigdata" class="tech-card">
+            <h3>Big Data</h3>
+            <p>Áp dụng Mapreduce</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview" class="section-container">
+      <div class="container-center">
+        <h2 class="section-title">
+          Tổng quan <span class="highlight">Bài Toán</span>
+        </h2>
+
+        <div class="overview-grid">
+          <div class="overview-card limitation-card">
+            <p class="card-intro">
+              Bài toán Few-shot Motion-driven Video Object Segmentation (MOVE)
+              nhằm phân đoạn các đối tượng trong video dựa trên sự tương đồng về
+              chuyển động thay vì phụ thuộc vào ngoại hình hay loại đối tượng.
+              Tuy nhiên, các phương pháp hiện tại gặp khó khăn khi đối tượng bị
+              che khuất hoặc có chuyển động phức tạp.
+            </p>
+          </div>
+
+          <div class="overview-card solution-card">
+            <p class="card-intro">
+              Để giải quyết vấn đề, nghiên cứu đề xuất mô hình Decoupled
+              Motion–Appearance Module (DMA) giúp tách rời và học biểu diễn
+              chuyển động hiệu quả. Đồng thời, áp dụng kiến trúc MapReduce trên
+              nền tảng Hadoop để phân tán quá trình xử lý, tối ưu hóa hiệu năng
+              cho dữ liệu video quy mô lớn.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="model" class="alt-bg">
+      <div class="container-center">
+        <h2 class="section-title">
+          Mô hình <span class="highlight">Bài toán</span>
+        </h2>
+        <div class="image-wrapper">
+          <img src="model.jpg" alt="Sơ đồ mô hình" class="project-image" />
+          <p class="img-caption">Sơ đồ luồng xử lý của bài toán</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container-center">
+        <h2 class="section-title">
+          Kiến trúc <span class="highlight">Hệ thống</span>
+        </h2>
+
+        <div class="carousel-container">
+          <input type="radio" name="slider" id="slide1" checked />
+          <input type="radio" name="slider" id="slide2" />
+          <input type="radio" name="slider" id="slide3" />
+
+          <div class="slides-wrapper">
+            <div class="slide" id="s1">
+              <div class="image-wrapper-slide">
+                <img
+                  src="Encoder.jpg"
+                  alt="Kiến trúc Chi tiết Encoder"
+                  class="project-image"
+                />
+                <p class="img-caption">Hình 2.1: Chi tiết Encoder</p>
+              </div>
+            </div>
+
+            <div class="slide" id="s2">
+              <div class="image-wrapper-slide">
+                <img src="DMA.jpg" alt="Kiến trúc DMA" class="project-image" />
+                <p class="img-caption">Hình 2.2: Tổng quan kiến trúc DMA</p>
+              </div>
+            </div>
+
+            <div class="slide" id="s3">
+              <div class="image-wrapper-slide">
+                <img
+                  src="Prototype_Attention.jpg"
+                  alt="Prototype_Attention"
+                  class="project-image"
+                />
+                <p class="img-caption">
+                  Hình 2.3: Chi tiết Prototype Attention
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-nav">
+            <label for="slide1" class="nav-btn prev-btn p2">◄ Trước</label>
+            <label for="slide2" class="nav-btn prev-btn p3">◄ Trước</label>
+
+            <div class="slide-counter">
+              <span class="cnt1">1</span><span class="cnt2">2</span
+              ><span class="cnt3">3</span> / 3
+            </div>
+
+            <label for="slide2" class="nav-btn next-btn n1">Sau ►</label>
+            <label for="slide3" class="nav-btn next-btn n2">Sau ►</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bigdata" class="alt-bg">
+      <div class="container-center">
+        <h2 class="section-title">
+          Triển khai <span class="highlight">Big Data</span>
+        </h2>
+        <div class="image-wrapper">
+          <img src="bigdata.jpg" alt="Sơ đồ MapReduce" class="project-image" />
+          <p class="img-caption">
+            Sơ đồ triển khai hệ thống phân tán MapReduce
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="references">
+      <div class="container-center">
+        <h2 class="section-title">
+          Tài liệu <span class="highlight">Tham khảo</span>
+        </h2>
+
+        <div class="references-box">
+          <ul class="ref-list">
+            <li>
+              <span class="ref-index">[1]</span>
+              <a
+                href="https://github.com/FudanCVL/MOVE?tab=readme-ov-file"
+                target="_blank"
+                class="ref-link"
+              >
+                <div class="ref-text">
+                  <strong>Ying, K., Hu, H., & Ding, H.</strong> "MOVE:
+                  Motion-Guided Few-Shot Video Object Segmentation".
+                  <em
+                    >Proceedings of the IEEE/CVF International Conference on
+                    Computer Vision (ICCV)</em
+                  >, 2025.
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <span class="ref-index">[2]</span>
+              <a
+                href="https://papers.nips.cc/paper/5353-two-stream-convolutional-networks-for-action-recognition-in-videos"
+                target="_blank"
+                class="ref-link"
+              >
+                <div class="ref-text">
+                  <strong>Simonyan, K. & Zisserman, A.</strong> "Two-Stream
+                  Convolutional Networks for Action Recognition in Videos".
+                  <em
+                    >Advances in Neural Information Processing Systems
+                    (NeurIPS)</em
+                  >, 2014.
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <span class="ref-index">[3]</span>
+              <a
+                href="https://dl.acm.org/doi/10.1145/1327452.1327492"
+                target="_blank"
+                class="ref-link"
+              >
+                <div class="ref-text">
+                  <strong>Dean, J. & Ghemawat, S.</strong> "MapReduce:
+                  Simplified Data Processing on Large Clusters".
+                  <em>Communications of the ACM</em>, 51(1), 107-113, 2008.
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <span class="ref-index">[4]</span>
+              <a
+                href="https://arxiv.org/abs/2504.16082"
+                target="_blank"
+                class="ref-link"
+              >
+                <div class="ref-text">
+                  <strong>Pang, Z. & Wang, Y.X.</strong> "MR. Video: MapReduce
+                  as an Effective Principle for Long Video Understanding".
+                  <em>arXiv preprint arXiv:2504.16082</em>, 2025.
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer id="implementation">
+      <div class="footer-content">
+        <h3>Motion-Guided Few-Shot Video Object Segmentation</h3>
+        <p>Báo cáo bài tập lớn môn học Big Data - Nhóm 4 - K64HTTT2</p>
+
+        <div class="team-simple">
+          <p class="team-label">Thực hiện bởi</p>
+          <ul class="member-simple-list">
+            <li>Vũ Thị Quỳnh Trang - 2251162187</li>
+            <li>Đặng Văn Linh - 2251162052</li>
+            <li>Vũ Quỳnh Trang - 2251162186</li>
+            <li>Nguyễn Minh Trúc - 2251162188</li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <a href="#" class="footer-btn">GitHub Repo</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
